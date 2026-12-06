@@ -2,3 +2,5 @@ host_debug.log
 host/_tmp/
 __pycache__/
 *.pyc
+.DS_Store
+Thumbs.db

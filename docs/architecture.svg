@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="420" viewBox="0 0 1160 420" role="img" aria-label="组件架构与数据流向">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5B7CA8"/>
+    </marker>
+    <linearGradient id="ext" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF3FF"/>
+      <stop offset="100%" stop-color="#DDE7FF"/>
+    </linearGradient>
+    <linearGradient id="hostg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3FBF5"/>
+      <stop offset="100%" stop-color="#E3F5E8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="420" fill="#FFFFFF"/>
+  <text x="40" y="52" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1F2A44">架构与数据流向</text>
+  <text x="40" y="80" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="15" fill="#6B7A90">浏览器内只有只读能力，写操作全部由本地宿主完成，令牌不离开本机</text>
+
+  <!-- 浏览器进程框 -->
+  <rect x="40" y="108" width="470" height="270" rx="14" fill="#F8FAFD" stroke="#D7E0EC"/>
+  <text x="62" y="136" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#8A99AE" letter-spacing="1.5">BROWSER PROCESS</text>
+
+  <!-- 飞书页面 -->
+  <rect x="66" y="152" width="180" height="106" rx="10" fill="#FFFFFF" stroke="#D7E0EC"/>
+  <text x="156" y="180" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1F2A44">飞书文档页面</text>
+  <text x="156" y="204" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#6B7A90">*.feishu.cn</text>
+  <rect x="86" y="218" width="140" height="6" rx="3" fill="#E7EDF6"/>
+  <rect x="86" y="232" width="104" height="6" rx="3" fill="#E7EDF6"/>
+
+  <!-- 扩展 -->
+  <rect x="286" y="152" width="198" height="106" rx="10" fill="url(#ext)" stroke="#AFC6EA"/>
+  <text x="385" y="180" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1F2A44">扩展（MV3）</text>
+  <text x="385" y="203" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#41608C">background.js</text>
+  <text x="385" y="221" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#41608C">popup.html / js</text>
+  <text x="385" y="239" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#6B7A90">executeScript · runtime</text>
+
+  <!-- 弹出面板 -->
+  <rect x="66" y="284" width="310" height="74" rx="10" fill="#FFFFFF" stroke="#D7E0EC" stroke-dasharray="4 4"/>
+  <text x="84" y="310" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#1F2A44">工具栏弹窗：显示状态 + 一键导出</text>
+  <rect x="84" y="322" width="272" height="26" rx="6" fill="#3370FF"/>
+  <text x="220" y="340" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#FFFFFF">导出 / 保存当前飞书文档</text>
+
+  <!-- 箭头 页面 -> 扩展 -->
+  <path d="M246 205 L280 205" stroke="#5B7CA8" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- 扩展 -> 弹窗 -->
+  <path d="M385 258 L385 272 L220 272 L220 280" stroke="#5B7CA8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 宿主进程框 -->
+  <rect x="600" y="108" width="330" height="270" rx="14" fill="#FBFDFB" stroke="#CFE5D6"/>
+  <text x="622" y="136" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#7C9B87" letter-spacing="1.5">NATIVE HOST (PYTHON)</text>
+
+  <rect x="622" y="152" width="286" height="86" rx="10" fill="url(#hostg)" stroke="#B7DCC3"/>
+  <text x="644" y="178" font-family="Consolas, Menlo, monospace" font-size="12" fill="#2F7A4B">host\host.py</text>
+  <text x="644" y="198" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#3D5A48">4 字节长度前缀 + JSON</text>
+  <text x="644" y="216" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#3D5A48">动作: ping / prepare</text>
+  <text x="644" y="232" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#3D5A48">graphic / finish</text>
+
+  <rect x="622" y="252" width="286" height="100" rx="10" fill="#FFFFFF" stroke="#D7E0EC"/>
+  <text x="644" y="278" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1F2A44">注册表登记（HKCU，无需管理员）</text>
+  <text x="644" y="299" font-family="Consolas, Menlo, monospace" font-size="11" fill="#41608C">Software\Google\Chrome\</text>
+  <text x="644" y="315" font-family="Consolas, Menlo, monospace" font-size="11" fill="#41608C">NativeMessagingHosts\...</text>
+  <text x="644" y="335" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B7A90">Edge / Chromium / 第三方内核同法写入</text>
+
+  <!-- 飞书页面 -> 宿主 的启动关系 -->
+  <path d="M484 190 L560 190 L560 240 L596 240" stroke="#5B7CA8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="500" y="180" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B7A90">connectNative</text>
+
+  <!-- 外部：lark-cli + 文档库 -->
+  <rect x="970" y="152" width="150" height="96" rx="10" fill="#FFFFFF" stroke="#D7E0EC"/>
+  <text x="1045" y="180" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="600" fill="#1F2A44">lark-cli</text>
+  <text x="1045" y="202" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B7A90">docs +create</text>
+  <text x="1045" y="222" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B7A90">--content -</text>
+
+  <rect x="970" y="272" width="150" height="86" rx="10" fill="#EEF3FF" stroke="#AFC6EA"/>
+  <text x="1045" y="300" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#1F2A44">我的文档库</text>
+  <text x="1045" y="322" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#41608C">my_library</text>
+  <text x="1045" y="342" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B7A90">返回 docx 链接</text>
+
+  <path d="M912 196 L964 196" stroke="#5B7CA8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M1045 252 L1045 268" stroke="#5B7CA8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M964 316 L916 316 L916 250 L914 250" stroke="#5B7CA8" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <text x="40" y="402" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8A99AE">虚线：结果链接回传至弹窗。浏览器侧不直接调用飞书 API，所有凭据保存在 lark-cli 的本地配置中。</text>
+</svg>

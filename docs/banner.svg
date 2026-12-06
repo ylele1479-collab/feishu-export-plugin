@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="飞书导出插件">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1B3D"/>
+      <stop offset="55%" stop-color="#123A8C"/>
+      <stop offset="100%" stop-color="#3370FF"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FA3FF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#3370FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="360" fill="url(#bg)"/>
+  <circle cx="1090" cy="40" r="260" fill="url(#glow)"/>
+  <circle cx="150" cy="330" r="200" fill="#16234A" opacity="0.7"/>
+
+  <!-- icon mark -->
+  <g transform="translate(96,104)">
+    <rect x="0" y="0" width="152" height="152" rx="34" fill="#3370FF"/>
+    <rect x="0" y="0" width="152" height="152" rx="34" fill="#FFFFFF" opacity="0.08"/>
+    <rect x="43" y="26" width="67" height="79" rx="9" fill="#FFFFFF"/>
+    <rect x="55" y="44" width="42" height="5" rx="2.5" fill="#8FA9D8"/>
+    <rect x="55" y="58" width="42" height="5" rx="2.5" fill="#8FA9D8"/>
+    <rect x="55" y="72" width="26" height="5" rx="2.5" fill="#8FA9D8"/>
+    <circle cx="106" cy="113" r="37" fill="#FFFFFF"/>
+    <rect x="102" y="92" width="8" height="26" rx="3" fill="#3370FF"/>
+    <path d="M92 116 L106 130 L120 116 L114 110 L106 118 L98 110 Z" fill="#3370FF"/>
+    <rect x="95" y="134" width="22" height="7" rx="3.5" fill="#3370FF"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="286" y="166" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="60" font-weight="700" fill="#FFFFFF">飞书导出插件</text>
+  <text x="286" y="212" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="26" fill="#A9C0EA" letter-spacing="1">Feishu Copy · Chrome / Edge / 国产 Chromium 内核浏览器</text>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="21" fill="#DCE7FF">
+    <rect x="286" y="242" width="118" height="38" rx="19" fill="url(#card)" stroke="#5C86E8" stroke-opacity="0.7"/>
+    <text x="345" y="268" text-anchor="middle">Manifest V3</text>
+    <rect x="418" y="242" width="118" height="38" rx="19" fill="url(#card)" stroke="#5C86E8" stroke-opacity="0.7"/>
+    <text x="477" y="268" text-anchor="middle">Python 3</text>
+    <rect x="550" y="242" width="128" height="38" rx="19" fill="url(#card)" stroke="#5C86E8" stroke-opacity="0.7"/>
+    <text x="614" y="268" text-anchor="middle">Native Msg</text>
+    <rect x="692" y="242" width="86" height="38" rx="19" fill="url(#card)" stroke="#5C86E8" stroke-opacity="0.7"/>
+    <text x="735" y="268" text-anchor="middle">MIT</text>
+  </g>
+
+  <!-- pipeline -->
+  <g transform="translate(880,118)" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="17" fill="#B9CCF2">
+    <rect x="0" y="0" width="300" height="48" rx="12" fill="#FFFFFF" opacity="0.1" stroke="#7FA3FF" stroke-opacity="0.5"/>
+    <text x="26" y="30">1  读取当前飞书文档正文</text>
+    <path d="M150 50 L150 62" stroke="#7FA3FF" stroke-width="2"/>
+    <rect x="0" y="64" width="300" height="48" rx="12" fill="#FFFFFF" opacity="0.1" stroke="#7FA3FF" stroke-opacity="0.5"/>
+    <text x="26" y="94">2  交给本地原生宿主</text>
+    <path d="M150 114 L150 126" stroke="#7FA3FF" stroke-width="2"/>
+    <rect x="0" y="128" width="300" height="48" rx="12" fill="#FFFFFF" opacity="0.1" stroke="#7FA3FF" stroke-opacity="0.5"/>
+    <text x="26" y="158">3  lark-cli 创建文档</text>
+    <path d="M150 178 L150 190" stroke="#7FA3FF" stroke-width="2"/>
+    <rect x="0" y="192" width="300" height="48" rx="12" fill="#3370FF" opacity="0.85" stroke="#9CB9FF" stroke-opacity="0.8"/>
+    <text x="26" y="222" fill="#FFFFFF">4  返回你自己的文档链接</text>
+  </g>
+</svg>
