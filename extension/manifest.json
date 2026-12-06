@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "飞书导出插件 (Feishu Copy)",
+  "version": "0.17.0",
+  "description": "将可阅读的飞书文档经本地配套程序保存/复制到我的飞书文档库。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1N3HFfIV72XG/Tfk6jeVx+W9p27e3KK5ZzUjup1hDdIl0LCgQOygDojOFDxa8jcucGsvMwCOsjM0UUmoJaJF8CI04tWOpri4aHLlyQ2bx4+uASZdd1mrWLGi+kovtQQmbIbMBA9OA8zEgqX09kk9G2DfZ4+v9ZwtXrUUP4xJPmGjAfljgSzjxGluHau4/cdMQSGXDdv/2cjB7pa/XSUPUgjVBRfwNbQMyPie+8+ZU8ClwJm6Lnn4On3OpR/iRDw6rqyGAs3GU9DnWzsW+PLaWfgMeOYPSpald+wzxpW3mAxYGGSpgiUvsEW2AniTaV6DbeuowUvFFF6UG97Wbiw4YwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "nativeMessaging",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.feishu.cn/*",
+    "https://*.larksuite.com/*",
+    "https://*.larkoffice.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "飞书导出插件"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

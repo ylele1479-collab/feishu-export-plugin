@@ -1,0 +1,9 @@
+{
+  "name": "com.feishu.complete_copy",
+  "description": "Feishu Complete Copy Native Messaging Host",
+  "path": "launch.cmd",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://ocpmmbngpdekpdpkjciggaebfddjlbca/"
+  ]
+}
