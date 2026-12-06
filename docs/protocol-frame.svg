@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="消息帧格式与调用时序">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5B7CA8"/>
+    </marker>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2F7A4B"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+
+  <text x="40" y="46" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1F2A44">消息帧格式</text>
+  <text x="40" y="72" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#6B7A90">Chrome Native Messaging 标准帧：先 4 字节小端长度，再 UTF-8 JSON 原文</text>
+
+  <!-- frame bar -->
+  <rect x="60" y="96" width="150" height="70" rx="8" fill="#3370FF"/>
+  <text x="135" y="126" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4 字节</text>
+  <text x="135" y="148" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#D6E4FF">uint32 LE</text>
+
+  <rect x="210" y="96" width="900" height="70" rx="8" fill="#E8EFFF" stroke="#AFC6EA"/>
+  <text x="660" y="126" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1F2A44">N 字节 JSON（UTF-8，不转义中文）</text>
+  <text x="660" y="148" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#41608C">{"action":"prepare","url":"...","title":"...","content":"..."}</text>
+
+  <text x="60" y="192" font-family="Consolas, Menlo, monospace" font-size="12" fill="#6B7A90">struct.pack("&lt;I", len(payload)) + payload</text>
+  <text x="60" y="212" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8A99AE">长度前缀是「字节数」不是「字符数」，中文按 UTF-8 编码后的长度算。</text>
+
+  <!-- sequence -->
+  <text x="40" y="268" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1F2A44">一次导出的完整调用链</text>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F2A44">
+    <rect x="60" y="288" width="150" height="34" rx="8" fill="#EEF3FF" stroke="#AFC6EA"/>
+    <text x="135" y="310" text-anchor="middle">popup.js</text>
+    <rect x="280" y="288" width="150" height="34" rx="8" fill="#EEF3FF" stroke="#AFC6EA"/>
+    <text x="355" y="310" text-anchor="middle">background.js</text>
+    <rect x="500" y="288" width="150" height="34" rx="8" fill="#EEF3FF" stroke="#AFC6EA"/>
+    <text x="575" y="310" text-anchor="middle">飞书页面</text>
+    <rect x="720" y="288" width="150" height="34" rx="8" fill="#EAF7EF" stroke="#B7DCC3"/>
+    <text x="795" y="310" text-anchor="middle">host.py</text>
+    <rect x="940" y="288" width="150" height="34" rx="8" fill="#EAF7EF" stroke="#B7DCC3"/>
+    <text x="1015" y="310" text-anchor="middle">lark-cli</text>
+  </g>
+
+  <g stroke="#E3E9F2">
+    <line x1="135" y1="322" x2="135" y2="520" stroke-dasharray="4 4"/>
+    <line x1="355" y1="322" x2="355" y2="520" stroke-dasharray="4 4"/>
+    <line x1="575" y1="322" x2="575" y2="520" stroke-dasharray="4 4"/>
+    <line x1="795" y1="322" x2="795" y2="520" stroke-dasharray="4 4"/>
+    <line x1="1015" y1="322" x2="1015" y2="520" stroke-dasharray="4 4"/>
+  </g>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#41608C">
+    <path d="M135 348 L351 348" stroke="#5B7CA8" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="243" y="342" text-anchor="middle">RUN_EXPORT {tabId}</text>
+
+    <path d="M355 380 L571 380" stroke="#5B7CA8" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="463" y="374" text-anchor="middle">executeScript 读 title / innerText</text>
+
+    <path d="M571 412 L359 412" stroke="#5B7CA8" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="465" y="406" text-anchor="middle">{title, text}</text>
+
+    <path d="M355 444 L791 444" stroke="#2F7A4B" stroke-width="2" marker-end="url(#a3)"/>
+    <text x="573" y="438" text-anchor="middle">connectNative → prepare {url, title, content}</text>
+
+    <path d="M795 476 L1011 476" stroke="#2F7A4B" stroke-width="2" marker-end="url(#a3)"/>
+    <text x="903" y="470" text-anchor="middle">docs +create --content -</text>
+
+    <path d="M1011 508 L799 508" stroke="#2F7A4B" stroke-width="2" marker-end="url(#a3)"/>
+    <text x="905" y="502" text-anchor="middle">{url: docx/...}</text>
+  </g>
+
+  <text x="40" y="548" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#8A99AE">灰蓝为浏览器内动作，绿色为出进程动作。宿主把 destination_url 沿原路回传，弹窗直接渲染成可点链接。</text>
+</svg>

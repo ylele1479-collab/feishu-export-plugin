@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-label="安装四步流程">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9BAEC6"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="440" fill="#FFFFFF"/>
+  <text x="40" y="52" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2A44">安装四步</text>
+  <text x="40" y="78" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" fill="#6B7A90">全程约 3 分钟，不需要管理员权限，不改系统设置</text>
+
+  <!-- step 1 -->
+  <g>
+    <rect x="40" y="106" width="270" height="258" rx="14" fill="#F7F9FD" stroke="#D7E0EC"/>
+    <circle cx="72" cy="146" r="18" fill="#3370FF"/>
+    <text x="72" y="152" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="102" y="153" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1F2A44">准备依赖</text>
+    <line x1="62" y1="176" x2="288" y2="176" stroke="#E3E9F2"/>
+    <text x="62" y="206" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· Windows 10 / 11</text>
+    <text x="62" y="234" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· Python 3.10+</text>
+    <text x="62" y="262" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· lark-cli 已登录</text>
+    <text x="62" y="290" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· Chrome 或 Edge</text>
+    <text x="62" y="334" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8A99AE">缺 lark-cli 也能先装</text>
+    <text x="62" y="352" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8A99AE">最后一步再授权</text>
+  </g>
+
+  <path d="M316 236 L326 236" stroke="#9BAEC6" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- step 2 -->
+  <g>
+    <rect x="330" y="106" width="270" height="258" rx="14" fill="#F7F9FD" stroke="#D7E0EC"/>
+    <circle cx="362" cy="146" r="18" fill="#3370FF"/>
+    <text x="362" y="152" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="392" y="153" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1F2A44">注册宿主</text>
+    <line x1="352" y1="176" x2="578" y2="176" stroke="#E3E9F2"/>
+    <text x="352" y="206" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 跑 python setup.py</text>
+    <text x="352" y="234" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 生成带绝对路径清单</text>
+    <text x="352" y="262" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 写 HKCU 两个注册表键</text>
+    <text x="352" y="290" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 打印下一步提示</text>
+    <text x="352" y="334" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8A99AE">只写当前用户，不碰</text>
+    <text x="352" y="352" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8A99AE">HKLM，不需要 UAC</text>
+  </g>
+
+  <path d="M606 236 L616 236" stroke="#9BAEC6" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- step 3 -->
+  <g>
+    <rect x="620" y="106" width="270" height="258" rx="14" fill="#F7F9FD" stroke="#D7E0EC"/>
+    <circle cx="652" cy="146" r="18" fill="#3370FF"/>
+    <text x="652" y="152" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="682" y="153" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1F2A44">加载扩展</text>
+    <line x1="642" y1="176" x2="868" y2="176" stroke="#E3E9F2"/>
+    <text x="642" y="206" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 打开扩展管理页</text>
+    <text x="642" y="234" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 开「开发者模式」</text>
+    <text x="642" y="262" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 加载已解压的扩展</text>
+    <text x="642" y="290" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 选 extension 目录</text>
+    <text x="642" y="334" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8A99AE">这步必须人工点，</text>
+    <text x="642" y="352" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8A99AE">浏览器不开放命令行装载</text>
+  </g>
+
+  <path d="M896 236 L906 236" stroke="#9BAEC6" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- step 4 -->
+  <g>
+    <rect x="910" y="106" width="270" height="258" rx="14" fill="#EEF4FF" stroke="#AFC6EA"/>
+    <circle cx="942" cy="146" r="18" fill="#1677FF"/>
+    <text x="942" y="152" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="972" y="153" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1F2A44">开始导出</text>
+    <line x1="932" y1="176" x2="1158" y2="176" stroke="#D5E2F5"/>
+    <text x="932" y="206" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 打开飞书 wiki / docx</text>
+    <text x="932" y="234" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 点工具栏插件图标</text>
+    <text x="932" y="262" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 点「导出」按钮</text>
+    <text x="932" y="290" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#3D4A5C">· 状态框给出新链接</text>
+    <text x="932" y="334" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#41608C">文档落进自己的</text>
+    <text x="932" y="352" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#41608C">「我的文档库」</text>
+  </g>
+
+  <text x="40" y="404" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8A99AE">前两步可由 AI 或脚本代跑；第三步是浏览器 GUI 操作，必须本人在扩展管理页点一次。</text>
+</svg>

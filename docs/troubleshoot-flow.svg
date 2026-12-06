@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-label="排错决策树">
+  <defs>
+    <marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#B8C6D8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="540" fill="#FFFFFF"/>
+  <text x="40" y="42" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1F2A44">报错了先看这里</text>
+  <text x="40" y="68" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#6B7A90">按弹窗里的原话对号入座，九成问题在注册表和权限两处</text>
+
+  <!-- start -->
+  <rect x="40" y="196" width="250" height="128" rx="12" fill="#EEF3FF" stroke="#AFC6EA"/>
+  <text x="165" y="228" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1F2A44">点了「导出」</text>
+  <text x="165" y="252" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1F2A44">没有生成文档</text>
+  <text x="165" y="284" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#41608C">先看弹窗里的原文</text>
+  <text x="165" y="304" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#41608C">再往下找对应行</text>
+
+  <!-- rows -->
+  <g font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif">
+    <!-- row 1 -->
+    <rect x="366" y="52" width="794" height="78" rx="10" fill="#FFF6F6" stroke="#EBC7C7"/>
+    <text x="388" y="78" font-family="Consolas, Menlo, monospace" font-size="12" fill="#B3261E">Specified native messaging host not found</text>
+    <text x="388" y="100" font-size="12" fill="#3D4A5C">原因：注册表没写成功，或写完没重启浏览器</text>
+    <text x="388" y="120" font-size="12" fill="#2F7A4B">处理：重跑 python setup.py，完全退出浏览器（含后台进程）再打开</text>
+
+    <!-- row 2 -->
+    <rect x="366" y="146" width="794" height="78" rx="10" fill="#FFF6F6" stroke="#EBC7C7"/>
+    <text x="388" y="172" font-family="Consolas, Menlo, monospace" font-size="12" fill="#B3261E">Access to the specified native messaging host is forbidden</text>
+    <text x="388" y="194" font-size="12" fill="#3D4A5C">原因：扩展 ID 不在宿主清单的 allowed_origins 里</text>
+    <text x="388" y="214" font-size="12" fill="#2F7A4B">处理：用仓库自带的 manifest key，ID 固定为 ocpmmbngpdekpdpkjciggaebfddjlbca</text>
+
+    <!-- row 3 -->
+    <rect x="366" y="240" width="794" height="78" rx="10" fill="#FFFBEF" stroke="#EBD8B4"/>
+    <text x="388" y="266" font-family="Consolas, Menlo, monospace" font-size="12" fill="#8A6415">请求不合法 / invalid request</text>
+    <text x="388" y="288" font-size="12" fill="#3D4A5C">原因：飞书应用没开通 docx:document、drive:drive、docs:document:import</text>
+    <text x="388" y="308" font-size="12" fill="#2F7A4B">处理：开放平台补权限 → 发布版本 → 重新走 auth login</text>
+
+    <!-- row 4 -->
+    <rect x="366" y="334" width="794" height="78" rx="10" fill="#FFFBEF" stroke="#EBD8B4"/>
+    <text x="388" y="360" font-family="Consolas, Menlo, monospace" font-size="12" fill="#8A6415">未能读取页面正文 / 请打开飞书文档再导出</text>
+    <text x="388" y="382" font-size="12" fill="#3D4A5C">原因：当前标签不是 wiki / docx / docs，或页面还没渲染完</text>
+    <text x="388" y="402" font-size="12" fill="#2F7A4B">处理：确认 URL 路径与阅读权限，等正文出现后再点导出</text>
+
+    <!-- row 5 -->
+    <rect x="366" y="428" width="794" height="78" rx="10" fill="#F4FAF6" stroke="#B7DCC3"/>
+    <text x="388" y="454" font-family="Consolas, Menlo, monospace" font-size="12" fill="#2F7A4B">成功，但新文档只有标题、没有内容</text>
+    <text x="388" y="476" font-size="12" fill="#3D4A5C">原因：正文是图片、多维表格、画板等非文本块，当前版本只搬纯文本</text>
+    <text x="388" y="496" font-size="12" fill="#2F7A4B">处理：先用截图存档；图片跟随导出属于后续版本</text>
+
+    <!-- connectors -->
+    <path d="M290 230 L344 230 L344 91 L362 91" stroke="#B8C6D8" stroke-width="1.6" fill="none" marker-end="url(#ar5)"/>
+    <path d="M290 244 L328 244 L328 185 L362 185" stroke="#B8C6D8" stroke-width="1.6" fill="none" marker-end="url(#ar5)"/>
+    <path d="M294 260 L362 279" stroke="#B8C6D8" stroke-width="1.6" fill="none" marker-end="url(#ar5)"/>
+    <path d="M294 276 L328 276 L328 373 L362 373" stroke="#B8C6D8" stroke-width="1.6" fill="none" marker-end="url(#ar5)"/>
+    <path d="M290 300 L312 300 L312 467 L362 467" stroke="#B8C6D8" stroke-width="1.6" fill="none" marker-end="url(#ar5)"/>
+  </g>
+</svg>

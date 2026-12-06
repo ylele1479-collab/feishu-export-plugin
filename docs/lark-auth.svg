@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-label="lark-cli 首次授权流程">
+  <defs>
+    <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9BAEC6"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="540" fill="#FFFFFF"/>
+  <text x="30" y="38" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" fill="#6B7A90">首次授权：建应用 → 开权限 → 登录（三步都在本机完成）</text>
+
+  <!-- step 1 terminal -->
+  <g>
+    <rect x="30" y="56" width="470" height="210" rx="10" fill="#0E1726"/>
+    <text x="48" y="82" font-family="Consolas, Menlo, monospace" font-size="12" fill="#8FA0B8">1  建应用</text>
+    <g font-family="Consolas, Menlo, monospace" font-size="12">
+      <text x="48" y="112" fill="#7FB0FF">&gt; lark-cli config init --new</text>
+      <text x="48" y="138" fill="#B9C8DC">App ID   cli_ab85b30afaf8dcbc</text>
+      <text x="48" y="162" fill="#B9C8DC">打开链接完成授权：</text>
+      <text x="48" y="184" fill="#8FE3A8">https://open.feishu.cn/...</text>
+      <text x="48" y="208" fill="#B9C8DC">等待中 … 已授权 ✓</text>
+      <text x="48" y="234" fill="#6B7A90"># 老链接会失效，重跑即可换新链接</text>
+    </g>
+  </g>
+
+  <path d="M508 160 L528 160" stroke="#9BAEC6" stroke-width="2" marker-end="url(#ar4)"/>
+
+  <!-- step 2 permission -->
+  <g>
+    <rect x="536" y="56" width="434" height="210" rx="10" fill="#FFF9EC" stroke="#EBD8B4"/>
+    <text x="556" y="82" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#8A6415">2  开通应用权限（漏了会报「请求不合法」）</text>
+    <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#3D4A5C">
+      <text x="556" y="112">docx:document</text>
+      <text x="556" y="134">drive:drive</text>
+      <text x="556" y="156">docs:document:import</text>
+      <text x="556" y="178">offline_access</text>
+    </g>
+    <text x="556" y="208" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#8A6415">路径：开放平台 → 应用 → 权限管理 → 勾选 → 发布版本</text>
+    <text x="556" y="234" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#8A6415">改完权限必须重新走一次登录，旧 token 不带新范围</text>
+  </g>
+
+  <!-- step 3 -->
+  <g>
+    <rect x="30" y="292" width="940" height="150" rx="10" fill="#F7F9FD" stroke="#D7E0EC"/>
+    <text x="52" y="320" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1F2A44">3  登录（device flow，不需要把密码交给任何第三方）</text>
+    <g font-family="Consolas, Menlo, monospace" font-size="12">
+      <text x="52" y="350" fill="#41608C">&gt; lark-cli auth login --no-wait --json</text>
+      <text x="52" y="374" fill="#6B7A90">  {"verification_url": "...", "user_code": "XXXX-XXXX", "expires_in": 300}</text>
+      <text x="52" y="398" fill="#41608C">&gt; lark-cli auth login --device-code XXXX-XXXX</text>
+      <text x="52" y="422" fill="#2F7A4B">  登录成功，token 已写入本机配置</text>
+    </g>
+  </g>
+
+  <text x="30" y="478" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#6B7A90">令牌只存在 lark-cli 的本地配置里，扩展和网页都拿不到；换账号只需重跑第 3 步。</text>
+  <text x="30" y="504" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#6B7A90">别人的飞书账号同样适用：他授权的是「他自己的应用」，导出只落到他自己的文档库。</text>
+</svg>

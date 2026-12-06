@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-label="setup.py 终端输出示例">
+  <rect width="1000" height="500" fill="#FFFFFF"/>
+  <text x="30" y="40" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="14" fill="#6B7A90">终端输出示例（Windows / PowerShell，实际路径按你的目录变化）</text>
+
+  <rect x="30" y="58" width="940" height="392" rx="10" fill="#0E1726"/>
+  <rect x="30" y="58" width="940" height="30" rx="10" fill="#1B2638"/>
+  <rect x="30" y="78" width="940" height="10" fill="#1B2638"/>
+  <circle cx="52" cy="73" r="5" fill="#FF5F57"/>
+  <circle cx="70" cy="73" r="5" fill="#FEBC2E"/>
+  <circle cx="88" cy="73" r="5" fill="#28C840"/>
+  <text x="110" y="77" font-family="Consolas, Menlo, monospace" font-size="11" fill="#8FA0B8">setup.py — 一键注册原生宿主</text>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="13">
+    <text x="52" y="116" fill="#7FB0FF">&gt; git clone https://github.com/ylele1479-collab/feishu-export-plugin.git</text>
+    <text x="52" y="142" fill="#7FB0FF">&gt; cd feishu-export-plugin</text>
+    <text x="52" y="168" fill="#7FB0FF">&gt; python setup.py</text>
+
+    <text x="52" y="204" fill="#8FE3A8">[OK] 已生成 D:\...\host\com.feishu.complete_copy.json</text>
+    <text x="52" y="228" fill="#8FE3A8">[OK] 已注册 Software\Google\Chrome\NativeMessagingHosts</text>
+    <text x="52" y="252" fill="#8FE3A8">[OK] 已注册 Software\Microsoft\Edge\NativeMessagingHosts</text>
+
+    <text x="52" y="288" fill="#E7ECF5">下一步：</text>
+    <text x="52" y="312" fill="#B9C8DC">  1. 打开 chrome://extensions 开开发者模式，加载 extension 目录</text>
+    <text x="52" y="336" fill="#B9C8DC">  2. lark-cli config init --new   # 扫码授权</text>
+    <text x="52" y="360" fill="#B9C8DC">  3. 打开飞书文档，点插件图标，导出</text>
+
+    <text x="52" y="400" fill="#7FB0FF">&gt; python setup.py --uninstall</text>
+    <text x="52" y="424" fill="#8FE3A8">[OK] 已移除 Software\Google\Chrome\NativeMessagingHosts</text>
+  </g>
+
+  <text x="30" y="478" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#8A99AE">三条 [OK] 齐了就说明链路前半段通了；剩下的只有浏览器加载扩展和账号授权两块人工动作。</text>
+</svg>
