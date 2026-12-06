@@ -35,7 +35,7 @@
 
   <!-- wordmark -->
   <text x="286" y="166" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="60" font-weight="700" fill="#FFFFFF">飞书导出插件</text>
-  <text x="286" y="212" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="26" fill="#A9C0EA" letter-spacing="1">Feishu Copy · Chrome / Edge / 国产 Chromium 内核浏览器</text>
+  <text x="286" y="210" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="21" fill="#A9C0EA">Feishu Copy · Chrome / Edge / Chromium 内核</text>
 
   <g font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif" font-size="21" fill="#DCE7FF">
     <rect x="286" y="242" width="118" height="38" rx="19" fill="url(#card)" stroke="#5C86E8" stroke-opacity="0.7"/>
